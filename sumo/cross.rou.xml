@@ -1,0 +1,29 @@
+<routes>
+    <!-- 定义车辆类型 -->
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="5" minGap="2.5" maxSpeed="13.89" guiShape="passenger"/>
+
+    <!-- 定义路线 -->
+    <!-- 东西直行 -->
+    <route id="w2e" edges="w2c c2e"/>
+    <route id="e2w" edges="e2c c2w"/>
+    <!-- 南北直行 -->
+    <route id="n2s" edges="n2c c2s"/>
+    <route id="s2n" edges="s2c c2n"/>
+    
+    <!-- 转向路线 (示例) -->
+    <route id="w2n" edges="w2c c2n"/> <!-- 西转北，左转 -->
+    <route id="w2s" edges="w2c c2s"/> <!-- 西转南，右转 -->
+
+    <!-- 定义交通流 (每小时车辆数) -->
+    <!-- 东西直行流量较大 -->
+    <flow id="flow_w2e" type="car" route="w2e" begin="0" end="3600" vehsPerHour="600"/>
+    <flow id="flow_e2w" type="car" route="e2w" begin="0" end="3600" vehsPerHour="600"/>
+    
+    <!-- 南北直行流量 -->
+    <flow id="flow_n2s" type="car" route="n2s" begin="0" end="3600" vehsPerHour="400"/>
+    <flow id="flow_s2n" type="car" route="s2n" begin="0" end="3600" vehsPerHour="400"/>
+
+    <!-- 少量转向流量 -->
+    <flow id="flow_w2n" type="car" route="w2n" begin="0" end="3600" vehsPerHour="100"/>
+    <flow id="flow_w2s" type="car" route="w2s" begin="0" end="3600" vehsPerHour="100"/>
+</routes>

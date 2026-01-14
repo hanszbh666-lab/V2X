@@ -1,5 +1,10 @@
 # clean_database.py
 import pymysql
+import sys  
+sys.path.append('..')  # 将上级目录添加到模块搜索路径中 
+
+
+
 
 connection = pymysql.connect(
     host='localhost',
